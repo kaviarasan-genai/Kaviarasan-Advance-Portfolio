@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth compositor-only reveal transitions */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Signature dual-accent gradient typography (Cyber Violet -> Magenta -> Electric Cyan) */
+.cyan-violet-ink {
+  background: linear-gradient(110deg, #a78bfa 0%, #e879f9 46%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neon-ink {
+  background: linear-gradient(110deg, #c084fc 0%, #f472b6 55%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Neon primary & secondary button styles */
+.btn-neon-primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+  box-shadow: 0 8px 26px -6px rgba(192, 38, 211, 0.48), 0 0 0 1px rgba(232, 121, 249, 0.32) inset;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-neon-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px -6px rgba(217, 70, 239, 0.62), 0 0 0 1px rgba(240, 171, 252, 0.45) inset;
+}
+
+.btn-neon-cyan {
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+  box-shadow: 0 0 20px -8px rgba(34, 211, 238, 0.45);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-neon-cyan:hover {
+  transform: translateY(-1px);
+  border-color: rgba(34, 211, 238, 0.85);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.2) 0%, rgba(124, 58, 237, 0.18) 100%);
+  box-shadow: 0 8px 24px -8px rgba(34, 211, 238, 0.6);
+}
+
+/* Subtle horizontal marquee divider */
+@keyframes kp-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.kp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kp-marquee 34s linear infinite;
+}
+
+.kp-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle ambient grid */
+.kp-subtle-grid {
+  background-image: linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.dark .kp-subtle-grid {
+  background-image: linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .kp-marquee-track {
+    animation: none;
+  }
+}
